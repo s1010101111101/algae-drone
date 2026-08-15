@@ -35,3 +35,30 @@ The California/SFEI satellite API describes cyano-index and chlorophyll-a
 zonal statistics for roughly 255 waterbodies; its 2002â€“2012 MERIS period has
 known possible false positives. See `reports/inspection_and_methods.md`.
 
+## Extended field--satellite paper pipeline
+
+The repository also includes the scripts used to build the event-level FHABS
+dataset, validate satellite products against field measurements, and produce
+the four multi-panel paper figures. Install the Python dependencies with:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+The main execution order is:
+
+```bash
+python scripts/fhabs_data_model.py
+python scripts/build_fhabs_events.py
+python scripts/analyze_fhabs_temporal_spatial.py
+python scripts/analyze_fhabs_satellite_alignment.py
+python scripts/download_field_validation_datasets.py
+python scripts/analyze_field_satellite_validation.py
+python scripts/generate_paper_figures.py
+```
+
+`scripts/analyze_external_barr_lake.py` provides the separate external-site
+benchmark. Raw downloads and generated intermediate tables are intentionally
+excluded from Git. The final figure snapshots are under `figures/paper/`, and
+their LaTeX captions and results narrative are under `reports/`.
+
